@@ -1,0 +1,19 @@
+start: statement*
+?statement: declaration | value -> output_value
+declaration: "(" _DEF NAME value ")" ";"
+?value: NUMBER -> number
+      | STRING -> string
+      | array
+      | reference
+array: "({" [value ("," value)*] "})"
+reference: "[" NAME "]"
+
+NUMBER: /[+-]?\d+\.\d+/
+_DEF: /def(?![_a-zA-Z0-9])/
+STRING: /'[^'\r\n]*'/
+NAME: /[a-zA-Z][_a-zA-Z0-9]*/
+COMMENT: /#\|[\s\S]*?\|#/
+
+%import common.WS
+%ignore WS
+%ignore COMMENT
